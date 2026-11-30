@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamza Arad | Portfolio – Automatisme, Électrotechnique & Systèmes embarqués</title>
+<meta name="description" content="Portfolio de Hamza Arad, étudiant en Master Ingénierie des Systèmes Complexes (AM2AS) à Bordeaux, en recherche d'alternance en automatisme, électrotechnique et maintenance.">
+<meta property="og:title" content="Hamza Arad | Portfolio">
+<meta property="og:description" content="Automatisme, électrotechnique, maintenance et systèmes embarqués. Recherche d'alternance.">
+<meta property="og:image" content="photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1f4; --card:#ffffff; --ink:#12233a; --muted:#51627a;
+  --line:#c9d3df; --blue:#1f5fbf; --amber:#e8a200; --night:#0f1d31;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:1.125rem;line-height:1.65}
+h1,h2,h3,.nav,.btn,.tag,.meta{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(238,241,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.nav b{font-weight:700;letter-spacing:.01em}
+.nav ul{display:flex;gap:20px;list-style:none;font-size:.95rem;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--blue)}
+
+/* hero */
+.hero{background:var(--night);color:#eaf0f8;position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 250px;gap:48px;align-items:center;padding-top:88px;padding-bottom:88px}
+.hero h1{font-size:clamp(2.8rem,8vw,5.4rem);font-stretch:112%;font-weight:800;line-height:.98;letter-spacing:-.02em}
+.hero .role{margin-top:18px;font-family:"Archivo",sans-serif;font-size:1.2rem;font-weight:500;color:#9cc0f5}
+.hero p.lead{margin-top:18px;max-width:34em;color:#c9d6e8}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:4px;font-weight:600;text-decoration:none;font-size:1rem;border:2px solid transparent}
+.btn.primary{background:var(--amber);color:#1a1300}
+.btn.primary:hover{background:#ffbc1f}
+.btn.ghost{border-color:#5d7599;color:#eaf0f8}
+.btn.ghost:hover{border-color:#fff}
+.photo{width:250px;height:250px;border-radius:50%;border:4px solid var(--amber);overflow:hidden;background:#1d3050;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-size:4rem;font-weight:800;color:#9cc0f5;justify-self:end}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* sections */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;font-stretch:108%;letter-spacing:-.01em;margin-bottom:32px}
+h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+.meta{font-size:.9rem;color:var(--muted);margin-top:4px}
+ul.pts{margin-top:12px;padding-left:1.1em}
+ul.pts li{margin-bottom:6px}
+ul.pts li::marker{color:var(--blue)}
+.about{max-width:40em;font-size:1.25rem}
+
+/* timeline expériences */
+.tl{border-left:3px solid var(--blue);padding-left:28px;display:grid;gap:40px}
+.tl article{position:relative}
+.tl article::before{content:"";position:absolute;left:-37px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+
+/* projets */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);padding:24px;border-radius:2px}
+.card.k2{border-top-color:var(--amber)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:.8rem;font-weight:600;background:#e3ebf7;color:#17407f;padding:4px 10px;border-radius:99px}
+
+/* compétences */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 40px}
+.skills h3{margin-bottom:8px;font-size:1.05rem;color:var(--blue)}
+.skills p{color:var(--ink)}
+
+/* formation */
+.edu{display:grid;gap:20px}
+.edu div{display:grid;grid-template-columns:110px 1fr;gap:16px}
+.edu .yr{font-family:"Archivo",sans-serif;font-weight:700;color:var(--blue)}
+
+/* contact */
+.contact{background:var(--night);color:#eaf0f8}
+.contact h2{color:#fff}
+.contact p{max-width:34em;color:#c9d6e8}
+.contact .cta{margin-top:24px}
+footer{background:var(--night);color:#7f93b0;text-align:center;padding:24px;font-family:"Archivo",sans-serif;font-size:.9rem;border-top:1px solid #243756}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:56px}
+  .photo{width:170px;height:170px;font-size:3rem;justify-self:start;order:-1}
+  .edu div{grid-template-columns:1fr;gap:2px}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <b>Hamza Arad</b>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Hamza Arad</h1>
+      <p class="role">Automatisme · Électrotechnique · Systèmes embarqués</p>
+      <p class="lead">Étudiant en Master Ingénierie des Systèmes Complexes à l'Université de Bordeaux. Je recherche une alternance pour fiabiliser et optimiser des équipements industriels.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Me contacter</a>
+        <a class="btn ghost" href="CV_Hamza.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="photo.jpg" alt="Portrait de Hamza Arad" onerror="this.remove();this.parentNode.textContent='HA'">
+    </div>
+  </div>
+</div>
+
+<section id="profil">
+  <div class="wrap">
+    <h2>Profil</h2>
+    <p class="about">Étudiant en Master Ingénierie des Systèmes Complexes (parcours AM2AS), je mets mes compétences en automatisme, électrotechnique, maintenance et systèmes embarqués au service des équipes industrielles. Rigoureux, autonome et doté d'un fort esprit d'analyse, je veux contribuer à la fiabilisation, à l'exploitation et à l'optimisation des équipements et des systèmes.</p>
+  </div>
+</section>
+
+<section id="experiences">
+  <div class="wrap">
+    <h2>Expériences professionnelles</h2>
+    <div class="tl">
+      <article>
+        <h3>Stage technique : contrôle, protection vibratoire et systèmes de puissance</h3>
+        <p class="meta">SRM-CS, Casablanca-Settat · Mai – Juin 2025</p>
+        <ul class="pts">
+          <li>Mise en place d'un système de contrôle et de protection contre les vibrations des groupes motopompes 5500 V des stations de pompage.</li>
+          <li>Analyse des paramètres de fonctionnement, diagnostic de pannes et suivi de la disponibilité des installations haute tension.</li>
+          <li>Rédaction de procédures de maintenance préventive et application stricte des règles de sécurité sur site.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Stage technique : alimentation électrique et réseaux de distribution</h3>
+        <p class="meta">LYDEC (Lyonnaise des Eaux de Casablanca) · Juil. – Août 2024</p>
+        <ul class="pts">
+          <li>Interventions sur les réseaux d'alimentation électrique, les postes de distribution HTA/BT et les armoires électriques.</li>
+          <li>Contrôle de la continuité de service, diagnostic d'anomalies et participation aux tests de mise en service.</li>
+          <li>Application des consignes de sécurité, démarche 5S et mise à jour des schémas et dossiers techniques.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <h2>Projets</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Système de balayage laser vectoriel (Ligne BCO)</h3>
+        <p class="meta">Projet intégrateur · UFR STGI, Belfort · Janv. – Mars 2026</p>
+        <ul class="pts">
+          <li>Conception et intégration d'un système automatisé avec pilotage de moteurs XY par signaux PWM sous Arduino.</li>
+          <li>Interfaces de supervision IHM, gestion des défauts et rédaction des dossiers techniques.</li>
+        </ul>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">PWM</span><span class="tag">IHM</span></div>
+      </article>
+      <article class="card k2">
+        <h3>Détection des défauts de machines électriques</h3>
+        <p class="meta">Projet de fin d'études · EST Salé, Rabat · Janv. – Avr. 2025</p>
+        <ul class="pts">
+          <li>Chaînes de mesure vibratoire, acquisition et visualisation sous LabVIEW, analyse d'algorithmes sous MATLAB.</li>
+          <li>Modélisation CAO (CATIA) et impression 3D d'un support de capteurs, validé sur banc d'essai.</li>
+        </ul>
+        <div class="tags"><span class="tag">LabVIEW</span><span class="tag">MATLAB</span><span class="tag">CATIA</span><span class="tag">Impression 3D</span></div>
+      </article>
+      <article class="card">
+        <h3>Voiture télécommandée Arduino et Bluetooth</h3>
+        <p class="meta">Mini-projet embarqué · EST Salé, Rabat · 2024</p>
+        <ul class="pts">
+          <li>Câblage et pilotage de moteurs à courant continu avec une carte Arduino et un pont en H (L298N).</li>
+          <li>Commande à distance par module Bluetooth HC-05 : marche avant/arrière, direction, vitesse PWM.</li>
+        </ul>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">L298N</span><span class="tag">Bluetooth HC-05</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <h2>Compétences</h2>
+    <div class="skills">
+      <div><h3>Automatisme et embarqué</h3><p>Automates (API), Siemens TIA Portal, supervision IHM, LabVIEW, Arduino, L298N, Bluetooth, PWM</p></div>
+      <div><h3>Électricité et maintenance</h3><p>Alimentation électrique, 5500 V, protection vibratoire, maintenance préventive et corrective, schémas, 5S</p></div>
+      <div><h3>Outils et conception</h3><p>MATLAB, Python, C/C++, CAO (CATIA), impression 3D, documentation technique</p></div>
+      <div><h3>Savoir-être</h3><p>Rigueur, autonomie, esprit d'analyse, réactivité terrain, travail en équipe</p></div>
+      <div><h3>Langues</h3><p>Français : courant / bilingue<br>Anglais : intermédiaire (documentation technique)<br>Arabe : langue maternelle</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap">
+    <h2>Formation</h2>
+    <div class="edu">
+      <div><span class="yr">2026 – 2028</span><span><h3>Master Ingénierie des Systèmes Complexes, parcours AM2AS</h3><p class="meta">Université de Bordeaux</p></span></div>
+      <div><span class="yr">2026</span><span><h3>Licence Sciences pour l'Ingénieur, Ingénierie Électrique et Énergie (L3)</h3><p class="meta">UFR STGI, Université Marie et Louis Pasteur, Belfort</p></span></div>
+      <div><span class="yr">2025</span><span><h3>D.U.T Génie Électrique et Informatique Industrielle</h3><p class="meta">École Supérieure de Technologie, Salé · Université Mohammed V, Rabat</p></span></div>
+      <div><span class="yr">2023</span><span><h3>Baccalauréat Sciences Physiques, mention Bien</h3><p class="meta">Établissement Assafir 3, Casablanca</p></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Je recherche une alternance à Bordeaux ou dans les environs. Écrivez-moi, je réponds rapidement.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:hamzaarad5@gmail.com">hamzaarad5@gmail.com</a>
+      <a class="btn ghost" href="CV_Hamza.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Hamza Arad · Bordeaux</footer>
+
+<script>
+/* Signal de vibration animé en fond du hero */
+(function(){
+  var c=document.getElementById('wave'),x=c.getContext('2d');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var w,h,dpr,t=0;
+  function size(){dpr=window.devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  function draw(){
+    x.clearRect(0,0,w,h);
+    x.strokeStyle='rgba(120,160,220,.12)';x.lineWidth=1;
+    for(var gx=0;gx<w;gx+=40){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,h);x.stroke();}
+    for(var gy=0;gy<h;gy+=40){x.beginPath();x.moveTo(0,gy);x.lineTo(w,gy);x.stroke();}
+    var layers=[{a:.10,f:.012,s:1.0,col:'rgba(232,162,0,.85)',lw:2},{a:.05,f:.03,s:1.7,col:'rgba(156,192,245,.45)',lw:1.5}];
+    layers.forEach(function(l){
+      x.beginPath();x.strokeStyle=l.col;x.lineWidth=l.lw;
+      for(var i=0;i<=w;i+=3){
+        var y=h*.5+Math.sin(i*l.f+t*l.s)*h*l.a+Math.sin(i*l.f*3.1+t*l.s*1.4)*h*l.a*.35;
+        i?x.lineTo(i,y):x.moveTo(i,y);
+      }
+      x.stroke();
+    });
+    if(!reduce){t+=.03;requestAnimationFrame(draw);}
+  }
+  size();draw();
+  window.addEventListener('resize',function(){size();if(reduce)draw();});
+})();
+</script>
+</body>
+</html>
